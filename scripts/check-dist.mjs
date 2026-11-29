@@ -76,7 +76,7 @@ assert.match(home, /August 2026 to May 2028/);
 assert.match(home, /Aventior/);
 assert.match(home, /Mafatlal/);
 assert.match(home, /Summer 2027/);
-assert.match(home, />32</);
+assert.match(home, /32 findings/);
 assert.match(home, /https:\/\/github\.com\/shivendoodeshmukh/);
 assert.match(home, /https:\/\/www\.linkedin\.com\/in\/shivendoo/);
 assert.equal(home.includes('@'), false, 'home page contains an email-like @');

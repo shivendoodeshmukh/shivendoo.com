@@ -1,4 +1,4 @@
-<button class="mode" id="theme-toggle" type="button">Day</button>
+<button class="mode" id="theme-toggle" type="button">Dark</button>
 <script is:inline>
   (() => {
     const button = document.getElementById('theme-toggle');
@@ -11,8 +11,8 @@
     };
 
     const paint = (mode) => {
-      const next = mode === 'dark' ? 'day' : 'night';
-      const label = mode === 'dark' ? 'Night' : 'Day';
+      const next = mode === 'dark' ? 'light' : 'dark';
+      const label = mode === 'dark' ? 'Dark' : 'Light';
       button.textContent = label;
       button.setAttribute('aria-label', `${label}, switch to ${next}`);
     };

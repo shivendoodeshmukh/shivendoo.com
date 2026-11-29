@@ -12,11 +12,7 @@ const { posts, level = 'h2' } = Astro.props;
 
 {
   posts.length === 0 ? (
-    <p class="statement">
-      No published notes yet.
-      <br />
-      The first post is not written.
-    </p>
+    <p class="statement">No published notes yet.</p>
   ) : (
     <ol class="post-list">
       {posts.map((post) => {

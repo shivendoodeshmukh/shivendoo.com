@@ -13,10 +13,9 @@ const { post, headings } = Astro.props;
 const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const showToc = toc.length >= 3;
 const minutes = readingMinutes(post.body ?? post.data.description);
-const heroRoute = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
-<Base title={post.data.title} description={post.data.description} ogType="article" heroRoute={heroRoute}>
+<Base title={post.data.title} description={post.data.description} ogType="article">
   <section class="banner">
     <div class="container">
       <div class="column">
