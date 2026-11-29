@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/posts';
+import { tagSlug } from '../../lib/publish';
+
+const posts = await getPosts();
+const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
+---
+
+<Base
+  title="Notes"
+  description="Notes from Shivendoo Deshmukh on security, backend systems, and related work."
+>
+  <h1 class="page-title">Notes</h1>
+  <p class="lede">Longer writing will be published here.</p>
+  {
+    tags.length > 0 && (
+      <nav class="tag-index" aria-label="Tags">
+        {tags.map((tag) => (
+          <a href={`/tags/${tagSlug(tag)}/`}>{tag}</a>
+        ))}
+      </nav>
+    )
+  }
+  <PostList posts={posts} />
+</Base>

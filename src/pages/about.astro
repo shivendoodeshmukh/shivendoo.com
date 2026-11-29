@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site';
+---
+
+<Base
+  title="About"
+  description="Study, work, and interests of Shivendoo Deshmukh."
+>
+  <h1 class="page-title">About</h1>
+  <section class="about-block">
+    <h2 class="page-kicker">Study</h2>
+    <p>
+      M.S. Information Technology – Information Security, Carnegie Mellon University Information
+      Networking Institute. August 2026 – May 2028.
+    </p>
+    <p>B.Tech in Information Technology, Government College of Engineering, Amravati.</p>
+  </section>
+  <section class="about-block">
+    <h2 class="page-kicker">Work</h2>
+    <p>DevSecOps / Backend Lead at Aventior. Previously Software Engineer there.</p>
+    <p>Software Engineering Lead at Mafatlal.</p>
+  </section>
+  <section class="about-block">
+    <h2 class="page-kicker">Interests</h2>
+    <p>
+      Application security, backend systems, cloud and SRE, and embedded and IoT security, including
+      BLE, firmware, and UART/JTAG.
+    </p>
+  </section>
+  <section class="about-block">
+    <h2 class="page-kicker">CTF</h2>
+    <p>Ranked #4 in India.</p>
+  </section>
+  <section class="about-block">
+    <h2 class="page-kicker">Looking for</h2>
+    <p>Summer 2027 internships in security, backend, or SRE.</p>
+    <p class="link-row">
+      <a href={site.github}>GitHub</a>
+      <a href={site.linkedin}>LinkedIn</a>
+    </p>
+  </section>
+</Base>

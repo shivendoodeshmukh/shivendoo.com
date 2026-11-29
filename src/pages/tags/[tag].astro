@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts, type Post } from '../../lib/posts';
+import { tagSlug } from '../../lib/publish';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const groups = new Map<string, { label: string; posts: Post[] }>();
+
+  for (const post of posts) {
+    for (const tag of post.data.tags) {
+      const slug = tagSlug(tag);
+      if (!slug) continue;
+      const group = groups.get(slug);
+      if (group) group.posts.push(post);
+      else groups.set(slug, { label: tag, posts: [post] });
+    }
+  }
+
+  return [...groups.entries()].map(([tag, group]) => ({
+    params: { tag },
+    props: group,
+  }));
+}
+
+const { label, posts } = Astro.props;
+---
+
+<Base title={label} description={`Notes tagged ${label}.`}>
+  <p class="page-kicker">Tag</p>
+  <h1 class="page-title">{label}</h1>
+  <PostList posts={posts} />
+</Base>
