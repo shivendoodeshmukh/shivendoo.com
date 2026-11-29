@@ -1,0 +1,123 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+import Base from './Base.astro';
+import { formatDate, readingMinutes, tagSlug } from '../lib/publish';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  headings: MarkdownHeading[];
+}
+
+const { post, headings } = Astro.props;
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const showToc = toc.length >= 3;
+const minutes = readingMinutes(post.body ?? post.data.description);
+---
+
+<Base title={post.data.title} description={post.data.description} ogType="article">
+  <section class="banner">
+    <div class="container">
+      <div class="column">
+      {
+        post.data.draft && (
+          <p class="draft-banner">
+            Draft sample. Placeholder text only. This note is excluded from the production site.
+          </p>
+        )
+      }
+      <h1 class="post-title">{post.data.title}</h1>
+      <p class="post-meta">
+        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+        <span>{minutes} min read</span>
+      </p>
+      {
+        post.data.tags.length > 0 && (
+          <ul class="tags">
+            {post.data.tags.map((tag) => (
+              <li>
+                <a href={`/tags/${tagSlug(tag)}/`}>{tag}</a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      </div>
+    </div>
+  </section>
+  <section class="post-body">
+    <div class="container">
+      <article class:list={['post', { 'has-toc': showToc }]}>
+        {
+          showToc && (
+            <details class="toc" open>
+              <summary>On this page</summary>
+              <nav aria-label="Table of contents">
+                <ol>
+                  {toc.map((heading) => (
+                    <li class={`depth-${heading.depth}`}>
+                      <a href={`#${heading.slug}`}>{heading.text}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            </details>
+          )
+        }
+        <div class="prose">
+          <slot />
+        </div>
+      </article>
+    </div>
+  </section>
+  <script is:inline>
+    (() => {
+      const blocks = document.querySelectorAll('pre.astro-code');
+      for (const pre of blocks) {
+        if (!(pre instanceof HTMLElement) || pre.closest('.code-block')) continue;
+        const wrap = document.createElement('div');
+        wrap.className = 'code-block';
+        pre.parentNode?.insertBefore(wrap, pre);
+        wrap.append(pre);
+
+        const language = pre.dataset.language;
+        if (language) {
+          const label = document.createElement('span');
+          label.className = 'code-lang';
+          label.textContent = language;
+          wrap.append(label);
+        }
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'copy';
+        button.textContent = 'Copy';
+        button.setAttribute('aria-label', 'Copy code');
+        button.setAttribute('aria-live', 'polite');
+        wrap.append(button);
+
+        let timer = 0;
+        const restore = () => {
+          button.textContent = 'Copy';
+          button.setAttribute('aria-label', 'Copy code');
+        };
+        const flash = (text) => {
+          button.textContent = text;
+          button.setAttribute('aria-label', text);
+          window.clearTimeout(timer);
+          timer = window.setTimeout(restore, 2000);
+        };
+
+        button.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText ?? '';
+          try {
+            await navigator.clipboard.writeText(code);
+            flash('Copied');
+          } catch {
+            flash('Copy failed');
+          }
+        });
+      }
+    })();
+  </script>
+</Base>

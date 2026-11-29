@@ -1,0 +1,53 @@
+---
+import type { Post } from '../lib/posts';
+import { formatDate, readingMinutes, tagSlug } from '../lib/publish';
+
+interface Props {
+  posts: Post[];
+  level?: 'h2' | 'h3';
+}
+
+const { posts, level = 'h2' } = Astro.props;
+---
+
+{
+  posts.length === 0 ? (
+    <p class="statement">No published notes yet.</p>
+  ) : (
+    <ol class="post-list">
+      {posts.map((post) => {
+        const minutes = readingMinutes(post.body ?? post.data.description);
+        return (
+          <li>
+            <article class="post-entry">
+              <p class="post-meta">
+                <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                <span>{minutes} min read</span>
+                {post.data.draft && <span class="draft-pill">Draft</span>}
+              </p>
+              {level === 'h3' ? (
+                <h3>
+                  <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+                </h3>
+              ) : (
+                <h2>
+                  <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+                </h2>
+              )}
+              <p>{post.data.description}</p>
+              {post.data.tags.length > 0 && (
+                <ul class="tags">
+                  {post.data.tags.map((tag) => (
+                    <li>
+                      <a href={`/tags/${tagSlug(tag)}/`}>{tag}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          </li>
+        );
+      })}
+    </ol>
+  )
+}

@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Projects"
+  description="Web application assessment, camera firmware research, and CTF work by Shivendoo Deshmukh."
+>
+  <section class="banner">
+    <div class="container">
+      <h1>Projects</h1>
+      <p class="lead">Assessment, firmware, and CTF. No client names.</p>
+    </div>
+  </section>
+
+  <section class="case" id="assessment">
+    <div class="container">
+      <h2>Web application assessment</h2>
+      <p class="lead">
+        Done at Aventior, across about 9 services and about 250 routes. 32 findings.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Severity</th>
+              <th>Findings</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Critical</td>
+              <td class="num">3</td>
+            </tr>
+            <tr>
+              <td>High</td>
+              <td class="num">9</td>
+            </tr>
+            <tr>
+              <td>Medium</td>
+              <td class="num">13</td>
+            </tr>
+            <tr>
+              <td>Low</td>
+              <td class="num">7</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="rows">
+        <li>
+          <h3>Sandbox escape</h3>
+          <p>Reached container root in a staging Kubernetes pod. CVSS 9.1.</p>
+        </li>
+        <li>
+          <h3>JWT forgery</h3>
+          <p>CVSS 8.1.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="case" id="firmware">
+    <div class="container">
+      <h2>Camera firmware</h2>
+      <p class="lead">HiSilicon and SigmaStar SSD222.</p>
+      <ul class="rows">
+        <li>
+          <h3>U-Boot over UART</h3>
+          <p>The path into both cameras.</p>
+        </li>
+        <li>
+          <h3>Bootloader key</h3>
+          <p>A key recovered from the bootloader.</p>
+        </li>
+        <li>
+          <h3>JTAG</h3>
+          <p>Used on the board.</p>
+        </li>
+        <li>
+          <h3>SPI</h3>
+          <p>Flash dumping.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="case" id="ctf">
+    <div class="container">
+      <h2>CTF</h2>
+      <p>Ranked in India, #4.</p>
+    </div>
+  </section>
+</Base>

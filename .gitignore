@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.hallmark/before/
+.hallmark/shots/
+.hallmark/before.json
+.hallmark/before.txt
+.hallmark/compare.html

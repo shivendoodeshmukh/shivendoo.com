@@ -1,0 +1,38 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+const path = Astro.url.pathname;
+
+function current(href: string): 'page' | undefined {
+  if (href === '/') return path === '/' ? 'page' : undefined;
+  if (href === '/blog') {
+    return path.startsWith('/blog') || path.startsWith('/tags') ? 'page' : undefined;
+  }
+  return path === href || path.startsWith(`${href}/`) ? 'page' : undefined;
+}
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/blog', label: 'Notes' },
+  { href: '/about', label: 'About' },
+  { href: '/resume', label: 'Résumé' },
+];
+---
+
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="container mast-inner">
+    <a class="wordmark" href="/">Shivendoo</a>
+    <nav aria-label="Primary">
+      {
+        links.map((link) => (
+          <a href={link.href} aria-current={current(link.href)}>
+            {link.label}
+          </a>
+        ))
+      }
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>

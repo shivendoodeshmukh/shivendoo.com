@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib/posts';
+import { site } from '../lib/site';
+
+const posts = (await getPosts()).slice(0, 5);
+---
+
+<Base title={site.name} description={site.description}>
+  <section class="hero">
+    <div class="container">
+      <h1>Shivendoo Deshmukh</h1>
+      <p class="lead">
+        Security and backend engineer. M.S. Information Security at Carnegie Mellon (INI). I am
+        looking for summer 2027 internships in security and backend.
+      </p>
+      <p class="home-links">
+        <a href="/resume">Résumé</a>
+        <a href={site.github}>GitHub</a>
+        <a href={site.linkedin}>LinkedIn</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container stack">
+      <h2>Work</h2>
+      <p>
+        At Aventior I assessed a web application across about 9 services and about 250 routes.
+        {' '}
+        <a href="/projects#assessment">32 findings</a>, including a sandbox escape to container
+        root in a staging Kubernetes pod (CVSS 9.1) and JWT forgery (CVSS 8.1).
+      </p>
+      <p>
+        Camera firmware on HiSilicon and SigmaStar SSD222, through U-Boot over UART, with a key
+        recovered from the bootloader, plus JTAG and SPI flash dumping.
+        {' '}
+        <a href="/projects#firmware">Notes on that work</a>.
+      </p>
+      <p>
+        CTF, <a href="/projects#ctf">ranked #4 in India</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <h2>Study</h2>
+      <ul class="rows">
+        <li>
+          <h3>Carnegie Mellon (INI)</h3>
+          <p>
+            M.S. Information Technology, Information Security, at the Information Networking
+            Institute. August 2026 to May 2028.
+          </p>
+        </li>
+        <li>
+          <h3>Amravati</h3>
+          <p>B.Tech in Information Technology, Government College of Engineering, Amravati.</p>
+        </li>
+        <li>
+          <h3>Aventior</h3>
+          <p>DevSecOps and backend lead. Previously a software engineer there.</p>
+        </li>
+        <li>
+          <h3>Mafatlal</h3>
+          <p>Software engineering lead.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <h2>Notes</h2>
+      <PostList posts={posts} level="h3" />
+    </div>
+  </section>
+</Base>

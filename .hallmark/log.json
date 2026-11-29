@@ -1,0 +1,27 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "shape": "Letter",
+  "theme": "Formwork",
+  "axes": "mid/display-condensed/warm",
+  "hero": "Corridor",
+  "nav": "masthead",
+  "footer": "letter close",
+  "imagery": "none",
+  "photos": [],
+  "entry": "the name, then the 32",
+  "fingerprint": "808c2c",
+  "sections": [
+   "hero",
+   "work",
+   "study",
+   "notes"
+  ],
+  "signature": "the 32 findings",
+  "job": "hire",
+  "prompt": "A personal site for a security engineer, for recruiters who want the work and the writing.",
+  "waived": [],
+  "date": "2026-11-29"
+ }
+]

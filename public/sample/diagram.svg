@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" role="img">
+  <rect width="720" height="220" fill="#efeae0"/>
+  <g fill="none" stroke="#2c2a24" stroke-width="1.5">
+    <rect x="36" y="58" width="170" height="84" rx="6"/>
+    <rect x="275" y="58" width="170" height="84" rx="6"/>
+    <rect x="514" y="58" width="170" height="84" rx="6"/>
+  </g>
+  <path d="M206 100h69M445 100h69" fill="none" stroke="#7a4308" stroke-width="1.5"/>
+  <path d="M268 100l-8-5v10zM507 100l-8-5v10z" fill="#7a4308"/>
+  <g fill="#2c2a24" font-family="ui-monospace, monospace" font-size="16" text-anchor="middle">
+    <text x="121" y="106">Input</text>
+    <text x="360" y="106">Check</text>
+    <text x="599" y="106">Note</text>
+  </g>
+</svg>
