@@ -5,24 +5,74 @@ import { getPosts } from '../lib/posts';
 import { site } from '../lib/site';
 
 const posts = (await getPosts()).slice(0, 5);
-const [lead, degree] = site.headline.split(' · ');
 ---
 
 <Base title={site.name} description={site.description}>
-  <h1 class="name">{site.name}</h1>
-  <p class="kicker">
-    {lead}{' '}
-    <span class="kicker-degree">· {degree}</span>
-  </p>
-  <p class="intro">
-    I am in the M.S. Information Technology – Information Security program at Carnegie Mellon
-    University's Information Networking Institute (August 2026 – May 2028), after a B.Tech in
-    Information Technology from Government College of Engineering, Amravati. My work includes
-    DevSecOps / Backend Lead at Aventior, where I was previously a software engineer, and Software
-    Engineering Lead at Mafatlal. I am seeking Summer 2027 internships in security, backend, or SRE.
-  </p>
-  <section class="section" aria-labelledby="latest">
-    <h2 id="latest">Latest notes</h2>
-    <PostList posts={posts} level="h3" />
+  <section class="hero">
+    <div class="container">
+      <div class="hero-copy">
+        <h1>Shivendoo <span class="name-line">Deshmukh.</span></h1>
+        <p class="lead">I am seeking summer 2027 internships in security and backend.</p>
+        <a class="btn" href="/resume">Read the résumé</a>
+        <figure class="finding">
+          <p class="finding-num">32</p>
+          <figcaption>Findings from a web application assessment at Aventior.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <h2>Three pieces of work</h2>
+      <ol class="rows">
+        <li>
+          <h3><a href="/projects#assessment">Web application assessment</a></h3>
+          <p>Aventior.</p>
+        </li>
+        <li>
+          <h3><a href="/projects#firmware">Camera firmware</a></h3>
+          <p>HiSilicon and SigmaStar SSD222.</p>
+        </li>
+        <li>
+          <h3><a href="/projects#ctf">CTF</a></h3>
+          <p>Ranked #4 in India.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="pour">
+    <div class="container">
+      <h2>Study and work</h2>
+      <ul class="rows">
+        <li>
+          <h3>Carnegie Mellon (INI)</h3>
+          <p>
+            M.S. Information Technology, Information Security, at the Information Networking
+            Institute. August 2026 to May 2028.
+          </p>
+        </li>
+        <li>
+          <h3>Amravati</h3>
+          <p>B.Tech in Information Technology, Government College of Engineering, Amravati.</p>
+        </li>
+        <li>
+          <h3>Aventior</h3>
+          <p>DevSecOps and backend lead. Previously a software engineer there.</p>
+        </li>
+        <li>
+          <h3>Mafatlal</h3>
+          <p>Software engineering lead.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block-l">
+    <div class="container">
+      <h2>Notes</h2>
+      <PostList posts={posts} level="h3" />
+    </div>
   </section>
 </Base>

@@ -3,9 +3,15 @@ import { site } from '../lib/site';
 const year = 2026;
 ---
 
-<footer class="site-footer">
-  <a href={site.github}>GitHub</a>
-  <a href={site.linkedin}>LinkedIn</a>
-  <a href="/rss.xml">RSS</a>
-  <span>© {year} {site.name}</span>
+<footer class="close">
+  <div class="container">
+    <p class="close-line">Summer 2027 internships, in security, backend or SRE.</p>
+    <p class="close-links">
+      <a href="/resume">Read the résumé</a>
+      <a href={site.github}>GitHub</a>
+      <a href={site.linkedin}>LinkedIn</a>
+      <a href="/rss.xml">RSS</a>
+    </p>
+    <small>© {year} {site.name}</small>
+  </div>
 </footer>

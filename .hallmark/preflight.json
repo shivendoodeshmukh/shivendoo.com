@@ -1,0 +1,23 @@
+{
+  "scanned": "2026-11-29",
+  "findings": {
+    "fonts": "Newsreader Variable + IBM Plex Mono, self-hosted @font-face in src/styles/global.css L1-L32, packages in package.json",
+    "palette": "Custom properties on :root in src/styles/global.css L34-L82: warm charcoal and paper, amber accent, light and dark via data-theme",
+    "motion": "150ms color and border transitions in src/styles/global.css; reduced-motion kills them",
+    "spacing": "Hand-set rem scale in src/styles/global.css, no spacing library",
+    "framework": "Astro 7 static, content collections, GitHub Pages (package.json, astro.config.mjs)"
+  },
+  "preserve": [
+    "routes and links",
+    "facts already on the pages",
+    "theme toggle wiring, because both modes stay",
+    "RSS, sitemap, Open Graph, 404, CNAME, deploy workflow"
+  ],
+  "introduce": [
+    "dealt theme",
+    "shape and composition",
+    "Hallmark tokens and gates",
+    "a Projects page from facts the user handed over"
+  ],
+  "brand": "none: no design.md, no logo, the amber and Newsreader faces were a previous generated look"
+}

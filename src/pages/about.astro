@@ -3,41 +3,56 @@ import Base from '../layouts/Base.astro';
 import { site } from '../lib/site';
 ---
 
-<Base
-  title="About"
-  description="Study, work, and interests of Shivendoo Deshmukh."
->
-  <h1 class="page-title">About</h1>
-  <section class="about-block">
-    <h2 class="page-kicker">Study</h2>
-    <p>
-      M.S. Information Technology – Information Security, Carnegie Mellon University Information
-      Networking Institute. August 2026 – May 2028.
-    </p>
-    <p>B.Tech in Information Technology, Government College of Engineering, Amravati.</p>
+<Base title="About" description="Study, work, and interests of Shivendoo Deshmukh.">
+  <section class="banner">
+    <div class="container">
+      <h1>About</h1>
+      <p class="lead">Study, work, and what I want next.</p>
+    </div>
   </section>
-  <section class="about-block">
-    <h2 class="page-kicker">Work</h2>
-    <p>DevSecOps / Backend Lead at Aventior. Previously Software Engineer there.</p>
-    <p>Software Engineering Lead at Mafatlal.</p>
-  </section>
-  <section class="about-block">
-    <h2 class="page-kicker">Interests</h2>
-    <p>
-      Application security, backend systems, cloud and SRE, and embedded and IoT security, including
-      BLE, firmware, and UART/JTAG.
-    </p>
-  </section>
-  <section class="about-block">
-    <h2 class="page-kicker">CTF</h2>
-    <p>Ranked #4 in India.</p>
-  </section>
-  <section class="about-block">
-    <h2 class="page-kicker">Looking for</h2>
-    <p>Summer 2027 internships in security, backend, or SRE.</p>
-    <p class="link-row">
-      <a href={site.github}>GitHub</a>
-      <a href={site.linkedin}>LinkedIn</a>
-    </p>
+  <section class="block">
+    <div class="container">
+      <h2>The record</h2>
+      <ul class="rows">
+        <li>
+          <h3>Carnegie Mellon (INI)</h3>
+          <p>
+            M.S. Information Technology, Information Security, Information Networking Institute.
+            August 2026 to May 2028.
+          </p>
+        </li>
+        <li>
+          <h3>Amravati</h3>
+          <p>B.Tech in Information Technology, Government College of Engineering, Amravati.</p>
+        </li>
+        <li>
+          <h3>Aventior</h3>
+          <p>DevSecOps and backend lead. Previously a software engineer there.</p>
+        </li>
+        <li>
+          <h3>Mafatlal</h3>
+          <p>Software engineering lead.</p>
+        </li>
+        <li>
+          <h3>Interests</h3>
+          <p>
+            Application security, backend systems, cloud and SRE, and embedded and IoT security,
+            including BLE, firmware, and UART/JTAG.
+          </p>
+        </li>
+        <li>
+          <h3>CTF</h3>
+          <p>Ranked #4 in India.</p>
+        </li>
+        <li>
+          <h3>Looking for</h3>
+          <p>Summer 2027 internships in security, backend, or SRE.</p>
+        </li>
+      </ul>
+      <p class="close-links">
+        <a href={site.github}>GitHub</a>
+        <a href={site.linkedin}>LinkedIn</a>
+      </p>
+    </div>
   </section>
 </Base>

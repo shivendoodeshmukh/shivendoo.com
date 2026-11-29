@@ -13,18 +13,20 @@ const { post, headings } = Astro.props;
 const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const showToc = toc.length >= 3;
 const minutes = readingMinutes(post.body ?? post.data.description);
+const heroRoute = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
-<Base title={post.data.title} description={post.data.description} ogType="article">
-  <article class:list={['post-frame', { 'has-toc': showToc }]}>
-    {
-      post.data.draft && (
-        <p class="draft-banner">
-          Draft sample. Placeholder text only. This note is excluded from the production site.
-        </p>
-      )
-    }
-    <header>
+<Base title={post.data.title} description={post.data.description} ogType="article" heroRoute={heroRoute}>
+  <section class="banner">
+    <div class="container">
+      <div class="column">
+      {
+        post.data.draft && (
+          <p class="draft-banner">
+            Draft sample. Placeholder text only. This note is excluded from the production site.
+          </p>
+        )
+      }
       <h1 class="post-title">{post.data.title}</h1>
       <p class="post-meta">
         <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
@@ -41,27 +43,34 @@ const minutes = readingMinutes(post.body ?? post.data.description);
           </ul>
         )
       }
-    </header>
-    {
-      showToc && (
-        <details class="toc" open>
-          <summary>On this page</summary>
-          <nav aria-label="Table of contents">
-            <ol>
-              {toc.map((heading) => (
-                <li class={`depth-${heading.depth}`}>
-                  <a href={`#${heading.slug}`}>{heading.text}</a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-        </details>
-      )
-    }
-    <div class="prose">
-      <slot />
+      </div>
     </div>
-  </article>
+  </section>
+  <section class="post-body">
+    <div class="container">
+      <article class:list={['post', { 'has-toc': showToc }]}>
+        {
+          showToc && (
+            <details class="toc" open>
+              <summary>On this page</summary>
+              <nav aria-label="Table of contents">
+                <ol>
+                  {toc.map((heading) => (
+                    <li class={`depth-${heading.depth}`}>
+                      <a href={`#${heading.slug}`}>{heading.text}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            </details>
+          )
+        }
+        <div class="prose">
+          <slot />
+        </div>
+      </article>
+    </div>
+  </section>
   <script is:inline>
     (() => {
       const blocks = document.querySelectorAll('pre.astro-code');

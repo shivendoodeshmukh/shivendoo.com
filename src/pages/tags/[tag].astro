@@ -28,7 +28,10 @@ const { label, posts } = Astro.props;
 ---
 
 <Base title={label} description={`Notes tagged ${label}.`}>
-  <p class="page-kicker">Tag</p>
-  <h1 class="page-title">{label}</h1>
-  <PostList posts={posts} />
+  <section class="banner">
+    <div class="container">
+      <h1>{label}</h1>
+      <PostList posts={posts} />
+    </div>
+  </section>
 </Base>

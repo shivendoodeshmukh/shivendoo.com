@@ -12,14 +12,18 @@ const { posts, level = 'h2' } = Astro.props;
 
 {
   posts.length === 0 ? (
-    <p class="empty">No published notes yet.</p>
+    <p class="statement">
+      No published notes yet.
+      <br />
+      The first post is not written.
+    </p>
   ) : (
     <ol class="post-list">
       {posts.map((post) => {
         const minutes = readingMinutes(post.body ?? post.data.description);
         return (
           <li>
-            <article>
+            <article class="post-entry">
               <p class="post-meta">
                 <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
                 <span>{minutes} min read</span>

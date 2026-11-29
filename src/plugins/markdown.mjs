@@ -31,9 +31,17 @@ export const prosePlugins = [
   defineHastPlugin({
     name: 'prose-extras',
     element: {
-      filter: ['blockquote', 'table'],
-      visit(node, ctx) {
-        if (node.tagName === 'blockquote') {
+    filter: ['blockquote', 'table', 'span'],
+    visit(node, ctx) {
+      if (node.tagName === 'span') {
+        const style = node.properties?.style;
+        if (typeof style === 'string' && /#E36209/i.test(style)) {
+          // GitHub Light's parameter orange is 3.49:1 on white. #AD4A07 is the same hue at 5.6:1.
+          ctx.setProperty(node, 'style', style.replace(/#E36209/gi, '#AD4A07'));
+        }
+        return;
+      }
+      if (node.tagName === 'blockquote') {
           const text = ctx.textContent(node);
           const match = text.match(/^\s*\[!(NOTE|TIP|WARNING|CAUTION)\]\s*/);
           if (!match) return;

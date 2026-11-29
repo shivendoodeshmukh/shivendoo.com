@@ -38,6 +38,7 @@ const required = [
   'blog/index.html',
   'about/index.html',
   'resume/index.html',
+  'projects/index.html',
 ];
 
 for (const file of required) {
@@ -69,7 +70,13 @@ assert.equal(joinedHtml.includes('googletagmanager'), false);
 assert.equal(joinedHtml.includes('mailto:'), false);
 
 const home = await text('index.html');
-assert.match(home, /M\.S\. Information Security at Carnegie Mellon \(INI\)/);
+assert.match(home, /Carnegie Mellon \(INI\)/);
+assert.match(home, /Information Security/);
+assert.match(home, /August 2026 to May 2028/);
+assert.match(home, /Aventior/);
+assert.match(home, /Mafatlal/);
+assert.match(home, /Summer 2027/);
+assert.match(home, />32</);
 assert.match(home, /https:\/\/github\.com\/shivendoodeshmukh/);
 assert.match(home, /https:\/\/www\.linkedin\.com\/in\/shivendoo/);
 assert.equal(home.includes('@'), false, 'home page contains an email-like @');
@@ -96,6 +103,25 @@ for (const fact of [
 const resume = await text('resume/index.html');
 assert.match(resume, /href="\/resume\.pdf"/);
 assert.match(resume, /added later/);
+
+const projects = await text('projects/index.html');
+for (const fact of [
+  '32 findings',
+  'about 9 services',
+  'about 250 routes',
+  'CVSS 9.1',
+  'CVSS 8.1',
+  'HiSilicon',
+  'SigmaStar',
+  'U-Boot',
+  'UART',
+  'JTAG',
+  'SPI',
+  'Ranked in India',
+]) {
+  assert.ok(projects.includes(fact), `projects page missing ${fact}`);
+}
+assert.equal(projects.toLowerCase().includes('glasses'), false, 'embargoed glasses note leaked');
 
 const feed = await text('rss.xml');
 assert.match(feed, /<rss/);

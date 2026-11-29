@@ -1,4 +1,4 @@
-<button class="theme-toggle" id="theme-toggle" type="button">theme</button>
+<button class="mode" id="theme-toggle" type="button">Day</button>
 <script is:inline>
   (() => {
     const button = document.getElementById('theme-toggle');
@@ -6,22 +6,22 @@
     const root = document.documentElement;
 
     const current = () => {
-      if (root.dataset.theme === 'light' || root.dataset.theme === 'dark') return root.dataset.theme;
+      if (root.dataset.mode === 'light' || root.dataset.mode === 'dark') return root.dataset.mode;
       return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     };
 
-    const paint = (theme) => {
-      const next = theme === 'dark' ? 'light' : 'dark';
-      const label = `theme: ${theme}`;
+    const paint = (mode) => {
+      const next = mode === 'dark' ? 'day' : 'night';
+      const label = mode === 'dark' ? 'Night' : 'Day';
       button.textContent = label;
-      button.setAttribute('aria-label', `${label}, switch to ${next} theme`);
+      button.setAttribute('aria-label', `${label}, switch to ${next}`);
     };
 
     paint(current());
 
     button.addEventListener('click', () => {
       const next = current() === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next;
+      root.dataset.mode = next;
       root.style.colorScheme = next;
       try {
         localStorage.setItem('theme', next);
